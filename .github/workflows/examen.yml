@@ -1,11 +1,11 @@
 name: examen-workflow
 
-    on:
+on:
       push:
         branches:
           - nueva-caracteristica
 
-    jobs:
+jobs:
       test-y-build:
         runs-on: ubuntu-latest
 
