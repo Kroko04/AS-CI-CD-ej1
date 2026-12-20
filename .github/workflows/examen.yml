@@ -6,25 +6,32 @@ on:
           - nueva-caracteristica
 
 jobs:
-      test-y-build:
-        runs-on: ubuntu-latest
-
+      tests:
+        runs-on: ${{ matrix.os }}
+        strategy:
+          matrix:
+            os: [ubuntu-latest, windows-latest]
         steps:
-          - name: 1. Descargar codigo
+          - name: Descargar codigo
             uses: actions/checkout@v4
-
-          - name: 2. Configurar Python 3.13
+          - name: Configurar Python 3.13
             uses: actions/setup-python@v5
             with:
               python-version: '3.13'
-
-          - name: 3. Instalar pytest y ejecutar tests
+          - name: Instalar pytest y ejecutar tests
             run: |
               pip install pytest
               pytest test.py
 
-          - name: 4. Construir imagen Docker sin subirla
+      build:
+        runs-on: ubuntu-latest
+        needs: tests
+        steps:
+          - name: Descargar codigo
+            uses: actions/checkout@v4
+          - name: Construir imagen Docker
             uses: docker/build-push-action@v6
             with:
               context: .
               push: false
+
