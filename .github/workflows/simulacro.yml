@@ -1,0 +1,30 @@
+name: simulacro-ci
+
+on:
+  push:
+    branches:
+      - desarrollo
+      - nueva-caracteristica
+
+jobs:
+  ci-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar codigo
+        uses: advanced-security/python-lint-code-scanning-action@v1
+        
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Instalar y ejecutar pytest
+        run: |
+          pip install pytest
+          pytest test.py
+
+      - name: Construir imagen Docker
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: false
